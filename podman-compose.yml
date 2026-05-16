@@ -1,0 +1,16 @@
+# podman-compose -f podman-compose.yml up
+# podman-compose -f podman-compose.yml down
+
+services:
+  tarkon-transpiler:
+    build:
+      context: .
+      dockerfile: Containerfile
+    ports:
+      - "7000:7000"
+    environment:
+      LLM_URL: http://host.containers.internal:11434/v1
+      LLM_MODEL: qwen2.5:3b
+      LLM_ENABLED: "true"
+      LOG_LEVEL: INFO
+    restart: unless-stopped
